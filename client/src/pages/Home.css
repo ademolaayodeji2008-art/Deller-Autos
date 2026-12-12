@@ -394,6 +394,8 @@
   max-width: 1400px;
   margin: 0 auto 40px;
   animation: fadeIn 1s ease-out;
+  align-items: start;
+  grid-auto-rows: min-content;
 }
 
 @keyframes fadeIn {

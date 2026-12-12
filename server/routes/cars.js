@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const Car = require('../models/Car');
 const authMiddleware = require('../middleware/auth');
-const upload = require('../middleware/upload');
+const upload = require('../middleware/cloudinaryUpload');
 
 // Get all cars (public)
 router.get('/', async (req, res) => {
@@ -47,8 +47,8 @@ router.post('/', authMiddleware, upload.array('images', 5), async (req, res) => 
       stock
     } = req.body;
 
-    // Get uploaded image paths
-    const images = req.files ? req.files.map(file => `/uploads/${file.filename}`) : [];
+    // Get uploaded image URLs from Cloudinary
+    const images = req.files ? req.files.map(file => file.path) : []; // Cloudinary returns full URL in file.path
     
     console.log('Parsed colors:', colors);
     console.log('Parsed features:', features);
@@ -110,9 +110,9 @@ router.put('/:id', authMiddleware, upload.array('images', 5), async (req, res) =
       isAvailable
     };
 
-    // Add new images if uploaded
+    // Add new images from Cloudinary if uploaded
     if (req.files && req.files.length > 0) {
-      const newImages = req.files.map(file => `/uploads/${file.filename}`);
+      const newImages = req.files.map(file => file.path); // Cloudinary returns full URL in file.path
       updateData.images = newImages;
     }
 

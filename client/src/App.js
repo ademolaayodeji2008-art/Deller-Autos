@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import Navbar from './components/Navbar';
@@ -18,6 +18,13 @@ import PrivateRoute from './components/PrivateRoute';
 import './App.css';
 
 function App() {
+  useEffect(() => {
+    // Force scroll to top on mount
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, []);
+
   return (
     <AuthProvider>
       <Router>

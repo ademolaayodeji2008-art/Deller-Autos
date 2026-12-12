@@ -7,6 +7,10 @@
   border: 1px solid rgba(102, 126, 234, 0.1);
   position: relative;
   animation: cardSlideUp 0.6s ease-out backwards;
+  display: flex;
+  flex-direction: column;
+  height: fit-content;
+  max-height: 400px;
 }
 
 @keyframes cardSlideUp {
@@ -62,7 +66,7 @@
 
 .car-image {
   width: 100%;
-  height: 220px;
+  height: 140px;
   overflow: hidden;
   background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
   position: relative;
@@ -94,15 +98,15 @@
 }
 
 .car-info {
-  padding: 20px;
+  padding: 12px 14px;
   position: relative;
   z-index: 2;
 }
 
 .car-info h3 {
-  font-size: 20px;
+  font-size: 18px;
   color: #ffffff;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -119,8 +123,8 @@
 
 .car-year {
   color: #b8b8d1;
-  font-size: 13px;
-  margin-bottom: 12px;
+  font-size: 12px;
+  margin-bottom: 10px;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -136,13 +140,13 @@
 }
 
 .car-price {
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 800;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  margin-bottom: 15px;
+  margin-bottom: 12px;
   display: inline-block;
   animation: priceGlow 2s ease-in-out infinite;
 }
@@ -158,23 +162,27 @@
 
 .car-details {
   display: flex;
-  gap: 8px;
-  margin-bottom: 15px;
+  gap: 6px;
+  margin-bottom: 12px;
   flex-wrap: wrap;
+  height: fit-content;
+  min-height: auto;
 }
 
 .badge {
   background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
-  padding: 6px 12px;
-  border-radius: 15px;
-  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 12px;
+  font-size: 10px;
   font-weight: 600;
   color: #ffffff;
   border: 1px solid rgba(102, 126, 234, 0.3);
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   transition: all 0.3s;
+  height: fit-content;
+  min-height: auto;
 }
 
 .badge::before {
@@ -207,12 +215,12 @@
 .view-btn {
   width: 100%;
   text-align: center;
-  padding: 12px 20px;
+  padding: 10px 18px;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
   border-radius: 10px;
   font-weight: 600;
-  font-size: 14px;
+  font-size: 13px;
   transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   position: relative;
   overflow: hidden;
@@ -221,7 +229,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .view-btn::before {

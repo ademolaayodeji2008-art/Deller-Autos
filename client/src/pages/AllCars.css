@@ -99,6 +99,8 @@
   max-width: 1400px;
   margin: 0 auto;
   animation: fadeIn 1.2s ease-out;
+  align-items: start;
+  grid-auto-rows: min-content;
 }
 
 .no-cars-message {
