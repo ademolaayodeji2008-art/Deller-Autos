@@ -9,6 +9,7 @@ import AdminLogin from './pages/admin/AdminLogin';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import AddCar from './pages/admin/AddCar';
 import EditCar from './pages/admin/EditCar';
+import ManageCars from './pages/admin/ManageCars';
 import Orders from './pages/admin/Orders';
 import Reviews from './pages/admin/Reviews';
 import PrivateRoute from './components/PrivateRoute';
@@ -35,6 +36,11 @@ function App() {
             <Route path="/admin/add-car" element={
               <PrivateRoute>
                 <AddCar />
+              </PrivateRoute>
+            } />
+            <Route path="/admin/cars" element={
+              <PrivateRoute>
+                <ManageCars />
               </PrivateRoute>
             } />
             <Route path="/admin/edit-car/:id" element={

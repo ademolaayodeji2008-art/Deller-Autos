@@ -25,6 +25,7 @@ function Navbar() {
           {admin && (
             <>
               <Link to="/admin/dashboard" className="nav-link">Dashboard</Link>
+              <Link to="/admin/cars" className="nav-link">Manage Cars</Link>
               <Link to="/admin/add-car" className="nav-link">Add Car</Link>
               <Link to="/admin/orders" className="nav-link">Orders</Link>
               <Link to="/admin/reviews" className="nav-link">Reviews</Link>
