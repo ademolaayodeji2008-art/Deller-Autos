@@ -126,6 +126,7 @@ function Home() {
         <div className="container">
           <h2 className="section-title">Our Premium Collection</h2>
           <p className="section-subtitle">Handpicked vehicles for the most discerning drivers</p>
+          {/* Force rebuild for env vars */}
           
           {!cars || cars.length === 0 ? (
             <p className="no-cars">No cars available at the moment. Check back soon!</p>
