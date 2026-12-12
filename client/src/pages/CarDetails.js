@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import api from '../config/api';
+import { getImageUrl } from '../utils/imageHelper';
 import './CarDetails.css';
 
 function CarDetails() {
@@ -117,7 +118,7 @@ function CarDetails() {
           <div className="images-section">
             <div className="main-image">
               <img 
-                src={car.images[selectedImage] || 'https://via.placeholder.com/600x400?text=Car+Image'} 
+                src={getImageUrl(car.images[selectedImage])} 
                 alt={`${car.brand} ${car.model}`}
                 onError={(e) => {
                   e.target.src = 'https://via.placeholder.com/600x400?text=Car+Image';
@@ -129,7 +130,7 @@ function CarDetails() {
                 {car.images.map((img, index) => (
                   <img
                     key={index}
-                    src={img}
+                    src={getImageUrl(img)}
                     alt={`Thumbnail ${index + 1}`}
                     className={selectedImage === index ? 'active' : ''}
                     onClick={() => setSelectedImage(index)}

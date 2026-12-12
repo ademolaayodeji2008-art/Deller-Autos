@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../../config/api';
+import { getImageUrl } from '../../utils/imageHelper';
 import './AdminTables.css';
 
 function ManageCars() {
@@ -74,7 +75,7 @@ function ManageCars() {
                 <tr key={car._id}>
                   <td>
                     <img 
-                      src={car.images[0] || 'https://via.placeholder.com/80x60?text=No+Image'} 
+                      src={getImageUrl(car.images[0])} 
                       alt={`${car.brand} ${car.model}`}
                       style={{ width: '80px', height: '60px', objectFit: 'cover', borderRadius: '4px' }}
                       onError={(e) => {

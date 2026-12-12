@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { getImageUrl } from '../utils/imageHelper';
 import './CarCard.css';
 
 function CarCard({ car }) {
@@ -7,7 +8,7 @@ function CarCard({ car }) {
     <div className="car-card">
       <div className="car-image">
         <img 
-          src={car.images[0] || '/placeholder-car.jpg'} 
+          src={getImageUrl(car.images[0])} 
           alt={`${car.brand} ${car.model}`}
           onError={(e) => {
             e.target.src = 'https://via.placeholder.com/400x300?text=Car+Image';
