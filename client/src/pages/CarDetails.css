@@ -1,0 +1,205 @@
+.car-details {
+  padding: 40px 0;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.images-section .main-image {
+  width: 100%;
+  height: 400px;
+  background: #f0f0f0;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+
+.main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumbnail-images {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.thumbnail-images img {
+  width: 100px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 5px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border 0.3s;
+}
+
+.thumbnail-images img:hover,
+.thumbnail-images img.active {
+  border-color: #007bff;
+}
+
+.info-section h1 {
+  font-size: 36px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.info-section .year {
+  color: #666;
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.info-section .price {
+  font-size: 36px;
+  font-weight: 700;
+  color: #007bff;
+  margin-bottom: 25px;
+}
+
+.specs {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 25px;
+}
+
+.spec-item {
+  padding: 10px 0;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.spec-item:last-child {
+  border-bottom: none;
+}
+
+.description, .features {
+  margin-bottom: 25px;
+}
+
+.description h3, .features h3 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.features ul {
+  list-style: none;
+  padding: 0;
+}
+
+.features li {
+  padding: 8px 0;
+  color: #495057;
+}
+
+.order-section {
+  padding: 30px;
+  margin-bottom: 40px;
+}
+
+.order-section h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.btn-large {
+  width: 100%;
+  padding: 15px;
+  font-size: 18px;
+}
+
+.success-message {
+  background: #d4edda;
+  color: #155724;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  border: 1px solid #c3e6cb;
+}
+
+.error-message {
+  background: #f8d7da;
+  color: #721c24;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  border: 1px solid #f5c6cb;
+}
+
+.reviews-section {
+  margin-top: 40px;
+}
+
+.reviews-section h2 {
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.review-form {
+  padding: 30px;
+  margin-bottom: 30px;
+}
+
+.reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.review-item {
+  padding: 20px;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.stars {
+  color: #ffc107;
+  font-size: 18px;
+}
+
+.review-date {
+  color: #666;
+  font-size: 14px;
+}
+
+.review-comment {
+  color: #495057;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .info-section h1 {
+    font-size: 28px;
+  }
+
+  .info-section .price {
+    font-size: 28px;
+  }
+}

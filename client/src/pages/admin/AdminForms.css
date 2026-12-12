@@ -1,0 +1,40 @@
+.admin-form {
+  padding: 40px 20px;
+  max-width: 900px;
+}
+
+.admin-form h1 {
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.admin-form .card {
+  padding: 30px;
+}
+
+.array-input {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.array-input input {
+  flex: 1;
+}
+
+.form-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: flex-end;
+  margin-top: 30px;
+}
+
+@media (max-width: 768px) {
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions button {
+    width: 100%;
+  }
+}

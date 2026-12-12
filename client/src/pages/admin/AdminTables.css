@@ -1,0 +1,148 @@
+.admin-tables {
+  padding: 40px 20px;
+}
+
+.admin-tables h1 {
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.no-data {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}
+
+.table-responsive {
+  overflow-x: auto;
+  padding: 20px;
+}
+
+.table-responsive table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+
+.table-responsive th,
+.table-responsive td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.table-responsive th {
+  background: #f8f9fa;
+  font-weight: 600;
+  color: #495057;
+}
+
+.status-select {
+  padding: 5px 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  text-transform: capitalize;
+}
+
+.status-select.pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status-select.confirmed {
+  background: #d1ecf1;
+  color: #0c5460;
+}
+
+.status-select.processing {
+  background: #cce5ff;
+  color: #004085;
+}
+
+.status-select.completed {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-select.cancelled {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+/* Reviews Grid */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 20px;
+}
+
+.review-card {
+  padding: 20px;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.review-status {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.review-status.approved {
+  background: #d4edda;
+  color: #155724;
+}
+
+.review-status.pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.stars {
+  color: #ffc107;
+  font-size: 16px;
+  margin-top: 5px;
+}
+
+.review-car {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.review-comment {
+  color: #495057;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.review-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 15px;
+}
+
+.review-actions {
+  display: flex;
+  gap: 10px;
+}
+
+@media (max-width: 768px) {
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+}
