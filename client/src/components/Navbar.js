@@ -21,6 +21,7 @@ function Navbar() {
         
         <div className="navbar-menu">
           <Link to="/" className="nav-link">Home</Link>
+          <Link to="/cars" className="nav-link">All Cars</Link>
           
           {admin && (
             <>

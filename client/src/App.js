@@ -5,6 +5,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import Home from './pages/Home';
+import AllCars from './pages/AllCars';
 import CarDetails from './pages/CarDetails';
 import AdminLogin from './pages/admin/AdminLogin';
 import AdminDashboard from './pages/admin/AdminDashboard';
@@ -26,6 +27,7 @@ function App() {
           <Routes>
             {/* Public Routes */}
             <Route path="/" element={<Home />} />
+            <Route path="/cars" element={<AllCars />} />
             <Route path="/car/:id" element={<CarDetails />} />
             <Route path="/admin/login" element={<AdminLogin />} />
 
