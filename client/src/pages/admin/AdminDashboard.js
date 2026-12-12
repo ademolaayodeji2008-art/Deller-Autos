@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import axios from 'axios';
+import api from '../../config/api';
 import './AdminDashboard.css';
 
 function AdminDashboard() {
@@ -23,9 +23,9 @@ function AdminDashboard() {
       const config = { headers: { Authorization: `Bearer ${token}` } };
 
       const [carsRes, ordersRes, reviewsRes] = await Promise.all([
-        axios.get('/api/cars'),
-        axios.get('/api/orders', config),
-        axios.get('/api/reviews/admin/all', config)
+        api.get('/api/cars'),
+        api.get('/api/orders', config),
+        api.get('/api/reviews/admin/all', config)
       ]);
 
       setStats({

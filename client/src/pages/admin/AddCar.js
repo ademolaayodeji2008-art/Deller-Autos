@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../../config/api';
 import './AdminForms.css';
 
 function AddCar() {
@@ -42,7 +42,7 @@ function AddCar() {
         data.append('images', image);
       });
 
-      await axios.post('/api/cars', data, {
+      await api.post('/api/cars', data, {
         headers: {
           'Authorization': `Bearer ${token}`,
           'Content-Type': 'multipart/form-data'

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import axios from 'axios';
+import api from '../config/api';
 import './CarDetails.css';
 
 function CarDetails() {
@@ -38,7 +38,7 @@ function CarDetails() {
 
   const fetchCar = async () => {
     try {
-      const response = await axios.get(`/api/cars/${id}`);
+      const response = await api.get(`/api/cars/${id}`);
       setCar(response.data);
       setOrderForm(prev => ({ ...prev, selectedColor: response.data.colors[0] }));
     } catch (error) {
@@ -50,7 +50,7 @@ function CarDetails() {
 
   const fetchReviews = async () => {
     try {
-      const response = await axios.get(`/api/reviews/car/${id}`);
+      const response = await api.get(`/api/reviews/car/${id}`);
       setReviews(response.data);
     } catch (error) {
       console.error('Error fetching reviews:', error);
@@ -63,7 +63,7 @@ function CarDetails() {
     setOrderSuccess(false);
 
     try {
-      await axios.post('/api/orders', {
+      await api.post('/api/orders', {
         carId: id,
         ...orderForm
       });
@@ -84,7 +84,7 @@ function CarDetails() {
     e.preventDefault();
     
     try {
-      await axios.post('/api/reviews', {
+      await api.post('/api/reviews', {
         carId: id,
         ...reviewForm
       });

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../../config/api';
 import './AdminForms.css';
 
 function EditCar() {
@@ -31,7 +31,7 @@ function EditCar() {
 
   const fetchCar = async () => {
     try {
-      const response = await axios.get(`/api/cars/${id}`);
+      const response = await api.get(`/api/cars/${id}`);
       const car = response.data;
       setFormData({
         brand: car.brand,
@@ -76,7 +76,7 @@ function EditCar() {
         });
       }
 
-      await axios.put(`/api/cars/${id}`, data, {
+      await api.put(`/api/cars/${id}`, data, {
         headers: {
           'Authorization': `Bearer ${token}`,
           'Content-Type': 'multipart/form-data'
@@ -95,7 +95,7 @@ function EditCar() {
     if (window.confirm('Are you sure you want to delete this car?')) {
       try {
         const token = localStorage.getItem('adminToken');
-        await axios.delete(`/api/cars/${id}`, {
+        await api.delete(`/api/cars/${id}`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         navigate('/admin/dashboard');

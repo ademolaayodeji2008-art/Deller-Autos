@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../../config/api';
 import './AdminTables.css';
 
 function Orders() {
@@ -13,7 +13,7 @@ function Orders() {
   const fetchOrders = async () => {
     try {
       const token = localStorage.getItem('adminToken');
-      const response = await axios.get('/api/orders', {
+      const response = await api.get('/api/orders', {
         headers: { Authorization: `Bearer ${token}` }
       });
       setOrders(response.data);
@@ -27,7 +27,7 @@ function Orders() {
   const updateStatus = async (orderId, newStatus) => {
     try {
       const token = localStorage.getItem('adminToken');
-      await axios.patch(`/api/orders/${orderId}/status`, 
+      await api.patch(`/api/orders/${orderId}/status`, 
         { status: newStatus },
         { headers: { Authorization: `Bearer ${token}` } }
       );

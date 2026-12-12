@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../../config/api';
 import './AdminTables.css';
 
 function Reviews() {
@@ -13,7 +13,7 @@ function Reviews() {
   const fetchReviews = async () => {
     try {
       const token = localStorage.getItem('adminToken');
-      const response = await axios.get('/api/reviews/admin/all', {
+      const response = await api.get('/api/reviews/admin/all', {
         headers: { Authorization: `Bearer ${token}` }
       });
       setReviews(response.data);
@@ -27,7 +27,7 @@ function Reviews() {
   const approveReview = async (reviewId) => {
     try {
       const token = localStorage.getItem('adminToken');
-      await axios.patch(`/api/reviews/${reviewId}/approve`, {}, {
+      await api.patch(`/api/reviews/${reviewId}/approve`, {}, {
         headers: { Authorization: `Bearer ${token}` }
       });
       fetchReviews();
@@ -40,7 +40,7 @@ function Reviews() {
     if (window.confirm('Are you sure you want to delete this review?')) {
       try {
         const token = localStorage.getItem('adminToken');
-        await axios.delete(`/api/reviews/${reviewId}`, {
+        await api.delete(`/api/reviews/${reviewId}`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         fetchReviews();
