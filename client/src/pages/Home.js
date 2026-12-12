@@ -14,9 +14,12 @@ function Home() {
   const fetchCars = async () => {
     try {
       const response = await axios.get('/api/cars');
-      setCars(response.data);
+      // Ensure we always set an array
+      setCars(Array.isArray(response.data) ? response.data : []);
     } catch (error) {
       console.error('Error fetching cars:', error);
+      // Set empty array on error
+      setCars([]);
     } finally {
       setLoading(false);
     }
@@ -124,7 +127,7 @@ function Home() {
           <h2 className="section-title">Our Premium Collection</h2>
           <p className="section-subtitle">Handpicked vehicles for the most discerning drivers</p>
           
-          {cars.length === 0 ? (
+          {!cars || cars.length === 0 ? (
             <p className="no-cars">No cars available at the moment. Check back soon!</p>
           ) : (
             <div className="cars-grid">
