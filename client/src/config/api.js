@@ -3,6 +3,8 @@ import axios from 'axios';
 // Use environment variable for API URL, fallback to relative URLs in production
 const API_URL = process.env.REACT_APP_API_URL || '';
 
+console.log('🔗 API URL:', API_URL || '(using relative URLs)');
+
 const api = axios.create({
   baseURL: API_URL,
   headers: {

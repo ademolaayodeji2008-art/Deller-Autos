@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../config/api';
 import CarCard from '../components/CarCard';
 import './Home.css';
 
@@ -13,7 +13,7 @@ function Home() {
 
   const fetchCars = async () => {
     try {
-      const response = await axios.get('/api/cars');
+      const response = await api.get('/api/cars');
       // Ensure we always set an array
       setCars(Array.isArray(response.data) ? response.data : []);
     } catch (error) {
