@@ -1,5 +1,5 @@
 import React, { createContext, useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../config/api';
 
 export const AuthContext = createContext();
 
@@ -15,7 +15,7 @@ export const AuthProvider = ({ children }) => {
     const token = localStorage.getItem('adminToken');
     if (token) {
       try {
-        const response = await axios.get('/api/auth/verify', {
+        const response = await api.get('/api/auth/verify', {
           headers: { Authorization: `Bearer ${token}` }
         });
         setAdmin(response.data.admin);
@@ -28,7 +28,7 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (username, password) => {
     try {
-      const response = await axios.post('/api/auth/login', {
+      const response = await api.post('/api/auth/login', {
         username,
         password
       });
@@ -36,6 +36,7 @@ export const AuthProvider = ({ children }) => {
       setAdmin(response.data.admin);
       return { success: true };
     } catch (error) {
+      console.error('Login error:', error);
       return {
         success: false,
         message: error.response?.data?.message || 'Login failed'
