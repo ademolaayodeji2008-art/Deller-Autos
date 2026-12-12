@@ -30,6 +30,9 @@ router.get('/:id', async (req, res) => {
 // Create car (admin only)
 router.post('/', authMiddleware, upload.array('images', 5), async (req, res) => {
   try {
+    console.log('Creating car - Request body:', req.body);
+    console.log('Files uploaded:', req.files?.length || 0);
+    
     const {
       brand,
       model,
@@ -46,6 +49,9 @@ router.post('/', authMiddleware, upload.array('images', 5), async (req, res) => 
 
     // Get uploaded image paths
     const images = req.files ? req.files.map(file => `/uploads/${file.filename}`) : [];
+    
+    console.log('Parsed colors:', colors);
+    console.log('Parsed features:', features);
 
     const car = new Car({
       brand,
@@ -63,8 +69,10 @@ router.post('/', authMiddleware, upload.array('images', 5), async (req, res) => 
     });
 
     await car.save();
+    console.log('✓ Car created successfully:', car._id);
     res.status(201).json({ message: 'Car created successfully', car });
   } catch (error) {
+    console.error('Error creating car:', error);
     res.status(500).json({ message: 'Server error', error: error.message });
   }
 });
