@@ -7,10 +7,6 @@
   border: 1px solid rgba(102, 126, 234, 0.1);
   position: relative;
   animation: cardSlideUp 0.6s ease-out backwards;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  max-height: 480px;
 }
 
 @keyframes cardSlideUp {
@@ -66,13 +62,10 @@
 
 .car-image {
   width: 100%;
-  height: 200px;
+  height: 220px;
   overflow: hidden;
   background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .car-image::after {
@@ -104,9 +97,6 @@
   padding: 20px;
   position: relative;
   z-index: 2;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
 }
 
 .car-info h3 {
@@ -232,7 +222,6 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  margin-top: auto;
 }
 
 .view-btn::before {
