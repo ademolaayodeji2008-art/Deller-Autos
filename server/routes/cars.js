@@ -2,15 +2,33 @@ const express = require('express');
 const router = express.Router();
 const Car = require('../models/Car');
 const authMiddleware = require('../middleware/auth');
+const fs = require('fs');
+const path = require('path');
 
 // Try to use Cloudinary, fallback to local upload if not available
 let upload;
+let isCloudinary = false;
+
+// Check if cloudinaryUpload.js exists and cloudinary packages are installed
 try {
-  upload = require('../middleware/cloudinaryUpload');
-  console.log('✓ Using Cloudinary for uploads');
+  const cloudinaryPath = path.join(__dirname, '../middleware/cloudinaryUpload.js');
+  if (fs.existsSync(cloudinaryPath)) {
+    // Try to load cloudinary package first
+    require('cloudinary');
+    require('multer-storage-cloudinary');
+    
+    // If packages exist, use cloudinary upload
+    upload = require('../middleware/cloudinaryUpload');
+    isCloudinary = true;
+    console.log('✓ Using Cloudinary for uploads');
+  } else {
+    throw new Error('Cloudinary middleware not found');
+  }
 } catch (error) {
-  console.log('⚠ Cloudinary not available, using local upload');
+  console.log('⚠ Cloudinary not available:', error.message);
+  console.log('Using local upload instead');
   upload = require('../middleware/upload');
+  isCloudinary = false;
 }
 
 // Get all cars (public)
@@ -56,9 +74,14 @@ router.post('/', authMiddleware, upload.array('images', 5), async (req, res) => 
       stock
     } = req.body;
 
-    // Get uploaded image URLs (Cloudinary returns full URL in file.path, local returns filename)
+    // Get uploaded image URLs (handle both Cloudinary and local)
     const images = req.files ? req.files.map(file => {
-      return file.path && file.path.startsWith('http') ? file.path : `/uploads/${file.filename}`;
+      // Cloudinary returns full URL in file.path
+      if (isCloudinary && file.path && file.path.startsWith('http')) {
+        return file.path;
+      }
+      // Local upload returns filename
+      return `/uploads/${file.filename}`;
     }) : [];
     
     console.log('Parsed colors:', colors);
@@ -124,7 +147,12 @@ router.put('/:id', authMiddleware, upload.array('images', 5), async (req, res) =
     // Add new images if uploaded (handle both Cloudinary and local)
     if (req.files && req.files.length > 0) {
       const newImages = req.files.map(file => {
-        return file.path && file.path.startsWith('http') ? file.path : `/uploads/${file.filename}`;
+        // Cloudinary returns full URL in file.path
+        if (isCloudinary && file.path && file.path.startsWith('http')) {
+          return file.path;
+        }
+        // Local upload returns filename
+        return `/uploads/${file.filename}`;
       });
       updateData.images = newImages;
     }
