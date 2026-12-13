@@ -114,6 +114,10 @@ router.post('/', authMiddleware, upload.array('images', 5), async (req, res) => 
 // Update car (admin only)
 router.put('/:id', authMiddleware, upload.array('images', 5), async (req, res) => {
   try {
+    console.log('Updating car:', req.params.id);
+    console.log('Request body:', req.body);
+    console.log('Files uploaded:', req.files?.length || 0);
+    
     const {
       brand,
       model,
@@ -157,14 +161,18 @@ router.put('/:id', authMiddleware, upload.array('images', 5), async (req, res) =
       updateData.images = newImages;
     }
 
+    console.log('Update data:', updateData);
     const car = await Car.findByIdAndUpdate(req.params.id, updateData, { new: true });
     
     if (!car) {
+      console.log('Car not found:', req.params.id);
       return res.status(404).json({ message: 'Car not found' });
     }
 
+    console.log('✓ Car updated successfully:', car._id);
     res.json({ message: 'Car updated successfully', car });
   } catch (error) {
+    console.error('Error updating car:', error);
     res.status(500).json({ message: 'Server error', error: error.message });
   }
 });
