@@ -1,271 +1,111 @@
 .car-card {
   background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-  border-radius: 20px;
+  border-radius: 15px;
   overflow: hidden;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  border: 1px solid rgba(102, 126, 234, 0.1);
-  position: relative;
-  animation: cardSlideUp 0.6s ease-out backwards;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  transition: all 0.4s ease;
+  border: 1px solid rgba(102, 126, 234, 0.2);
   display: flex;
   flex-direction: column;
-  height: fit-content;
-  max-height: 400px;
-}
-
-@keyframes cardSlideUp {
-  from {
-    opacity: 0;
-    transform: translateY(50px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.car-card::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: linear-gradient(
-    45deg,
-    transparent 30%,
-    rgba(102, 126, 234, 0.1) 50%,
-    transparent 70%
-  );
-  transform: rotate(45deg);
-  transition: all 0.6s;
-  opacity: 0;
-}
-
-.car-card:hover::before {
-  animation: shimmer 1.5s infinite;
-  opacity: 1;
-}
-
-@keyframes shimmer {
-  0% {
-    transform: translateX(-100%) translateY(-100%) rotate(45deg);
-  }
-  100% {
-    transform: translateX(100%) translateY(100%) rotate(45deg);
-  }
+  height: auto;
 }
 
 .car-card:hover {
-  transform: translateY(-15px) scale(1.02);
-  border-color: rgba(102, 126, 234, 0.5);
-  box-shadow: 
-    0 20px 60px rgba(102, 126, 234, 0.4),
-    0 0 0 1px rgba(102, 126, 234, 0.2);
+  transform: translateY(-10px);
+  border-color: rgba(102, 126, 234, 0.6);
+  box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
 }
 
 .car-image {
   width: 100%;
-  height: 140px;
+  height: 200px;
   overflow: hidden;
-  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+  background: #0f0f1e;
   position: relative;
-}
-
-.car-image::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 50%;
-  background: linear-gradient(to top, rgba(26, 26, 46, 0.8), transparent);
-  pointer-events: none;
-  z-index: 1;
 }
 
 .car-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  filter: brightness(0.9);
+  display: block;
+  transition: transform 0.4s ease;
 }
 
 .car-card:hover .car-image img {
-  transform: scale(1.15) rotate(2deg);
-  filter: brightness(1.1);
+  transform: scale(1.1);
 }
 
 .car-info {
-  padding: 12px 14px;
-  position: relative;
-  z-index: 2;
+  padding: 20px;
 }
 
 .car-info h3 {
-  font-size: 18px;
+  font-size: 20px;
   color: #ffffff;
-  margin-bottom: 6px;
+  margin: 0 0 8px 0;
   font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.car-info h3::before {
-  content: '';
-  width: 3px;
-  height: 18px;
-  background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
-  border-radius: 2px;
 }
 
 .car-year {
   color: #b8b8d1;
-  font-size: 12px;
-  margin-bottom: 10px;
+  font-size: 14px;
+  margin: 0 0 15px 0;
   display: flex;
   align-items: center;
   gap: 6px;
-  font-weight: 400;
 }
 
 .car-year::before {
-  content: '';
-  display: inline-block;
-  width: 14px;
-  height: 14px;
-  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="rgba(102,126,234,1)"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>') center/contain no-repeat;
+  content: '📅';
+  font-size: 14px;
 }
 
 .car-price {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 800;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  margin-bottom: 12px;
+  margin: 0 0 15px 0;
   display: inline-block;
-  animation: priceGlow 2s ease-in-out infinite;
-}
-
-@keyframes priceGlow {
-  0%, 100% {
-    filter: drop-shadow(0 0 10px rgba(102, 126, 234, 0.3));
-  }
-  50% {
-    filter: drop-shadow(0 0 20px rgba(102, 126, 234, 0.6));
-  }
 }
 
 .car-details {
   display: flex;
-  gap: 6px;
-  margin-bottom: 12px;
+  gap: 8px;
+  margin-bottom: 20px;
   flex-wrap: wrap;
-  height: fit-content;
-  min-height: auto;
 }
 
 .badge {
-  background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
-  padding: 5px 10px;
-  border-radius: 12px;
-  font-size: 10px;
+  background: rgba(102, 126, 234, 0.2);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
   font-weight: 600;
   color: #ffffff;
-  border: 1px solid rgba(102, 126, 234, 0.3);
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  transition: all 0.3s;
-  height: fit-content;
-  min-height: auto;
-}
-
-.badge::before {
-  content: '';
-  width: 5px;
-  height: 5px;
-  background: #667eea;
-  border-radius: 50%;
-  box-shadow: 0 0 8px rgba(102, 126, 234, 0.8);
-  animation: pulse 2s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.6;
-    transform: scale(0.8);
-  }
-}
-
-.car-card:hover .badge {
-  background: linear-gradient(135deg, rgba(102, 126, 234, 0.3) 0%, rgba(118, 75, 162, 0.3) 100%);
-  border-color: rgba(102, 126, 234, 0.5);
-  transform: translateY(-2px);
+  border: 1px solid rgba(102, 126, 234, 0.4);
 }
 
 .view-btn {
   width: 100%;
   text-align: center;
-  padding: 10px 18px;
+  padding: 12px;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
   border-radius: 10px;
   font-weight: 600;
-  font-size: 13px;
-  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  position: relative;
-  overflow: hidden;
+  font-size: 14px;
+  transition: all 0.3s;
   border: none;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
-
-.view-btn::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-  transition: left 0.5s;
-}
-
-.view-btn:hover::before {
-  left: 100%;
+  text-decoration: none;
+  display: block;
 }
 
 .view-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
 }
-
-.view-btn::after {
-  content: '→';
-  font-size: 20px;
-  transition: transform 0.3s;
-}
-
-.view-btn:hover::after {
-  transform: translateX(5px);
-}
-
-/* Stagger animation for cards */
-.car-card:nth-child(1) { animation-delay: 0.1s; }
-.car-card:nth-child(2) { animation-delay: 0.2s; }
-.car-card:nth-child(3) { animation-delay: 0.3s; }
-.car-card:nth-child(4) { animation-delay: 0.4s; }
-.car-card:nth-child(5) { animation-delay: 0.5s; }
-.car-card:nth-child(6) { animation-delay: 0.6s; }
