@@ -2,34 +2,31 @@ const express = require('express');
 const router = express.Router();
 const Car = require('../models/Car');
 const authMiddleware = require('../middleware/auth');
-const fs = require('fs');
-const path = require('path');
+const multer = require('multer');
+const cloudinary = require('cloudinary').v2;
+const { CloudinaryStorage } = require('multer-storage-cloudinary');
 
-// Try to use Cloudinary, fallback to local upload if not available
-let upload;
-let isCloudinary = false;
+// Configure Cloudinary
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET
+});
 
-// Check if cloudinaryUpload.js exists and cloudinary packages are installed
-try {
-  const cloudinaryPath = path.join(__dirname, '../middleware/cloudinaryUpload.js');
-  if (fs.existsSync(cloudinaryPath)) {
-    // Try to load cloudinary package first
-    require('cloudinary');
-    require('multer-storage-cloudinary');
-    
-    // If packages exist, use cloudinary upload
-    upload = require('../middleware/cloudinaryUpload');
-    isCloudinary = true;
-    console.log('✓ Using Cloudinary for uploads');
-  } else {
-    throw new Error('Cloudinary middleware not found');
+// Setup Cloudinary storage
+const storage = new CloudinaryStorage({
+  cloudinary: cloudinary,
+  params: {
+    folder: 'deller-autos',
+    allowed_formats: ['jpg', 'jpeg', 'png', 'webp'],
+    transformation: [{ width: 1200, height: 900, crop: 'limit' }]
   }
-} catch (error) {
-  console.log('⚠ Cloudinary not available:', error.message);
-  console.log('Using local upload instead');
-  upload = require('../middleware/upload');
-  isCloudinary = false;
-}
+});
+
+const upload = multer({ 
+  storage: storage,
+  limits: { fileSize: 5 * 1024 * 1024 }
+});
 
 // Get all cars (public)
 router.get('/', async (req, res) => {
@@ -37,6 +34,7 @@ router.get('/', async (req, res) => {
     const cars = await Car.find({ isAvailable: true }).sort({ createdAt: -1 });
     res.json(cars);
   } catch (error) {
+    console.error('Error fetching cars:', error);
     res.status(500).json({ message: 'Server error', error: error.message });
   }
 });
@@ -50,6 +48,7 @@ router.get('/:id', async (req, res) => {
     }
     res.json(car);
   } catch (error) {
+    console.error('Error fetching car:', error);
     res.status(500).json({ message: 'Server error', error: error.message });
   }
 });
@@ -57,8 +56,9 @@ router.get('/:id', async (req, res) => {
 // Create car (admin only)
 router.post('/', authMiddleware, upload.array('images', 5), async (req, res) => {
   try {
-    console.log('Creating car - Request body:', req.body);
-    console.log('Files uploaded:', req.files?.length || 0);
+    console.log('=== CREATE CAR REQUEST ===');
+    console.log('Body:', req.body);
+    console.log('Files:', req.files?.length || 0);
     
     const {
       brand,
@@ -74,18 +74,9 @@ router.post('/', authMiddleware, upload.array('images', 5), async (req, res) => 
       stock
     } = req.body;
 
-    // Get uploaded image URLs (handle both Cloudinary and local)
-    const images = req.files ? req.files.map(file => {
-      // Cloudinary returns full URL in file.path
-      if (isCloudinary && file.path && file.path.startsWith('http')) {
-        return file.path;
-      }
-      // Local upload returns filename
-      return `/uploads/${file.filename}`;
-    }) : [];
-    
-    console.log('Parsed colors:', colors);
-    console.log('Parsed features:', features);
+    // Get image URLs from Cloudinary
+    const images = req.files ? req.files.map(file => file.path) : [];
+    console.log('Images:', images);
 
     const car = new Car({
       brand,
@@ -93,7 +84,7 @@ router.post('/', authMiddleware, upload.array('images', 5), async (req, res) => 
       year,
       price,
       description,
-      colors: JSON.parse(colors), // Parse colors array from string
+      colors: JSON.parse(colors),
       images,
       features: features ? JSON.parse(features) : [],
       transmission,
@@ -103,10 +94,10 @@ router.post('/', authMiddleware, upload.array('images', 5), async (req, res) => 
     });
 
     await car.save();
-    console.log('✓ Car created successfully:', car._id);
+    console.log('✓ Car created:', car._id);
     res.status(201).json({ message: 'Car created successfully', car });
   } catch (error) {
-    console.error('Error creating car:', error);
+    console.error('ERROR creating car:', error);
     res.status(500).json({ message: 'Server error', error: error.message });
   }
 });
@@ -114,10 +105,10 @@ router.post('/', authMiddleware, upload.array('images', 5), async (req, res) => 
 // Update car (admin only)
 router.put('/:id', authMiddleware, upload.array('images', 5), async (req, res) => {
   try {
-    console.log('=== UPDATING CAR ===');
+    console.log('=== UPDATE CAR REQUEST ===');
     console.log('Car ID:', req.params.id);
-    console.log('Request body:', JSON.stringify(req.body, null, 2));
-    console.log('Files uploaded:', req.files?.length || 0);
+    console.log('Body:', req.body);
+    console.log('Files:', req.files?.length || 0);
     
     const {
       brand,
@@ -149,33 +140,23 @@ router.put('/:id', authMiddleware, upload.array('images', 5), async (req, res) =
       isAvailable
     };
 
-    // Add new images if uploaded (handle both Cloudinary and local)
+    // If new images uploaded, replace old ones
     if (req.files && req.files.length > 0) {
-      const newImages = req.files.map(file => {
-        // Cloudinary returns full URL in file.path
-        if (isCloudinary && file.path && file.path.startsWith('http')) {
-          return file.path;
-        }
-        // Local upload returns filename
-        return `/uploads/${file.filename}`;
-      });
-      updateData.images = newImages;
-      console.log('New images:', JSON.stringify(newImages));
+      updateData.images = req.files.map(file => file.path);
+      console.log('New images:', updateData.images);
     }
 
-    console.log('Update data:', JSON.stringify(updateData, null, 2));
     const car = await Car.findByIdAndUpdate(req.params.id, updateData, { new: true });
     
     if (!car) {
-      console.log('ERROR: Car not found:', req.params.id);
+      console.log('ERROR: Car not found');
       return res.status(404).json({ message: 'Car not found' });
     }
 
-    console.log('SUCCESS: Car updated:', car._id);
+    console.log('✓ Car updated:', car._id);
     res.json({ message: 'Car updated successfully', car });
   } catch (error) {
-    console.error('ERROR updating car:', error.message);
-    console.error('Stack trace:', error.stack);
+    console.error('ERROR updating car:', error);
     res.status(500).json({ message: 'Server error', error: error.message });
   }
 });
@@ -183,14 +164,36 @@ router.put('/:id', authMiddleware, upload.array('images', 5), async (req, res) =
 // Delete car (admin only)
 router.delete('/:id', authMiddleware, async (req, res) => {
   try {
+    console.log('=== DELETE CAR REQUEST ===');
+    console.log('Car ID:', req.params.id);
+    
     const car = await Car.findByIdAndDelete(req.params.id);
     
     if (!car) {
+      console.log('ERROR: Car not found');
       return res.status(404).json({ message: 'Car not found' });
     }
 
+    // Delete images from Cloudinary
+    if (car.images && car.images.length > 0) {
+      for (const imageUrl of car.images) {
+        try {
+          // Extract public_id from Cloudinary URL
+          const urlParts = imageUrl.split('/');
+          const filename = urlParts[urlParts.length - 1];
+          const publicId = `deller-autos/${filename.split('.')[0]}`;
+          await cloudinary.uploader.destroy(publicId);
+          console.log('✓ Deleted image:', publicId);
+        } catch (err) {
+          console.log('Warning: Could not delete image:', err.message);
+        }
+      }
+    }
+
+    console.log('✓ Car deleted:', req.params.id);
     res.json({ message: 'Car deleted successfully' });
   } catch (error) {
+    console.error('ERROR deleting car:', error);
     res.status(500).json({ message: 'Server error', error: error.message });
   }
 });

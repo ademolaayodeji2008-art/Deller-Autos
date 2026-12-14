@@ -39,6 +39,27 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'Server is running' });
 });
 
+// Global error handler
+app.use((error, req, res, next) => {
+  console.error('=== GLOBAL ERROR ===');
+  console.error('Error:', error.message);
+  console.error('Stack:', error.stack);
+  
+  // Handle Multer errors
+  if (error.name === 'MulterError') {
+    if (error.code === 'LIMIT_FILE_SIZE') {
+      return res.status(400).json({ message: 'File too large. Maximum size is 5MB' });
+    }
+    if (error.code === 'LIMIT_FILE_COUNT') {
+      return res.status(400).json({ message: 'Too many files. Maximum is 5 images' });
+    }
+    return res.status(400).json({ message: 'File upload error', error: error.message });
+  }
+  
+  // Handle other errors
+  res.status(500).json({ message: 'Server error', error: error.message });
+});
+
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
