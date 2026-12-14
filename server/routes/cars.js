@@ -114,8 +114,9 @@ router.post('/', authMiddleware, upload.array('images', 5), async (req, res) => 
 // Update car (admin only)
 router.put('/:id', authMiddleware, upload.array('images', 5), async (req, res) => {
   try {
-    console.log('Updating car:', req.params.id);
-    console.log('Request body:', req.body);
+    console.log('=== UPDATING CAR ===');
+    console.log('Car ID:', req.params.id);
+    console.log('Request body:', JSON.stringify(req.body, null, 2));
     console.log('Files uploaded:', req.files?.length || 0);
     
     const {
@@ -159,20 +160,22 @@ router.put('/:id', authMiddleware, upload.array('images', 5), async (req, res) =
         return `/uploads/${file.filename}`;
       });
       updateData.images = newImages;
+      console.log('New images:', JSON.stringify(newImages));
     }
 
-    console.log('Update data:', updateData);
+    console.log('Update data:', JSON.stringify(updateData, null, 2));
     const car = await Car.findByIdAndUpdate(req.params.id, updateData, { new: true });
     
     if (!car) {
-      console.log('Car not found:', req.params.id);
+      console.log('ERROR: Car not found:', req.params.id);
       return res.status(404).json({ message: 'Car not found' });
     }
 
-    console.log('✓ Car updated successfully:', car._id);
+    console.log('SUCCESS: Car updated:', car._id);
     res.json({ message: 'Car updated successfully', car });
   } catch (error) {
-    console.error('Error updating car:', error);
+    console.error('ERROR updating car:', error.message);
+    console.error('Stack trace:', error.stack);
     res.status(500).json({ message: 'Server error', error: error.message });
   }
 });
