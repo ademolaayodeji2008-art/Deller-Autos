@@ -94,13 +94,13 @@
 
 .cars-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 25px;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
   max-width: 1400px;
   margin: 0 auto;
   animation: fadeIn 1.2s ease-out;
   align-items: start;
-  grid-auto-rows: min-content;
+  grid-auto-rows: auto;
 }
 
 .no-cars-message {
