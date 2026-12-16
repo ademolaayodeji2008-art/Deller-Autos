@@ -6,7 +6,7 @@ import './CarCard.css';
 function CarCard({ car }) {
   return (
     <div className="car-card">
-      <div className="car-image">
+      <div className="car-card-image">
         <img 
           src={getImageUrl(car.images[0])} 
           alt={`${car.brand} ${car.model}`}
@@ -15,15 +15,21 @@ function CarCard({ car }) {
           }}
         />
       </div>
-      <div className="car-info">
-        <h3>{car.brand} {car.model}</h3>
-        <p className="car-year">{car.year}</p>
-        <p className="car-price">₦{car.price.toLocaleString()}</p>
-        <div className="car-details">
-          <span className="badge">{car.transmission}</span>
-          <span className="badge">{car.fuelType}</span>
+      
+      <div className="car-card-content">
+        <div className="car-card-header">
+          <h3 className="car-card-title">{car.brand} {car.model}</h3>
+          <span className="car-card-year">{car.year}</span>
         </div>
-        <Link to={`/car/${car._id}`} className="btn btn-primary view-btn">
+        
+        <div className="car-card-price">₦{car.price.toLocaleString()}</div>
+        
+        <div className="car-card-specs">
+          <span className="spec-badge">{car.transmission}</span>
+          <span className="spec-badge">{car.fuelType}</span>
+        </div>
+        
+        <Link to={`/car/${car._id}`} className="car-card-button">
           View Details
         </Link>
       </div>
