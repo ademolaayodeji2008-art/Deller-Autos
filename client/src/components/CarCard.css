@@ -5,7 +5,7 @@
   overflow: hidden;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   border: 1px solid #2d2d44;
-  height: 420px;
+  height: 460px;
   display: flex;
   flex-direction: column;
 }
